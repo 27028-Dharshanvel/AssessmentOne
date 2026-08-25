@@ -11,5 +11,7 @@ namespace AssessmentOne.Repository
     {
         public void AddUser(User user);
         public List<User> ViewUsers();
+
+        public void SaveUsers(List<User> users);
     }
 }

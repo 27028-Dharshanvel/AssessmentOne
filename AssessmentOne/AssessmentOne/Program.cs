@@ -8,10 +8,20 @@ namespace AssessmentOne
     {
         static void Main(string[] args)
         {
-            IUserRepository userRepository = new UserRepository();
-            UserService userService = new UserService(userRepository);
-            UserView userView = new UserView(userService);
-            userView.ShowUserMenu();
+            try
+            {
+                IUserRepository userRepository = new UserPersistenceRepository();
+                ITaskRepository taskRepository = new TaskPersistenceRepository(); 
+                UserService userService = new UserService(userRepository);
+                TaskService taskService = new TaskService(taskRepository);
+                UserView userView = new UserView(userService , taskService);
+                userView.ShowUserMenu();
+            }
+            catch
+            {
+                Console.WriteLine("Something went wrong...Press any key to exit");
+                Console.ReadKey();
+            }
         }
     }
 }
