@@ -1,0 +1,38 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AssessmentOne.Models
+{
+    internal class ToDoTask
+    {
+        public Guid TaskId { get; set; }
+
+        public string TaskHead { get; set; } = string.Empty;
+
+        public string TaskDescription { get; set; } = string.Empty;
+
+        public DateOnly TaskDate {  get; set; }
+
+        public Enum TaskReccurence { get; set; }
+
+        public Guid UserId { get; set; }
+
+        public bool isCompleted = false;
+
+        public ToDoTask Clone()
+        {
+            return new ToDoTask
+            {
+                TaskId = TaskId,
+                TaskHead = TaskHead,
+                TaskDescription = TaskDescription,
+                TaskReccurence = TaskReccurence,
+                isCompleted = isCompleted,
+                UserId = UserId
+            };
+        }
+    }
+}
