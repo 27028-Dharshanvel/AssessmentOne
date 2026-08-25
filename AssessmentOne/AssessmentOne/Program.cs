@@ -10,12 +10,14 @@ namespace AssessmentOne
         {
             try
             {
-                IUserRepository userRepository = new UserRepository();
+                IUserRepository userRepository = new UserPersistenceRepository();
+                ITaskRepository taskRepository = new TaskRepository(); 
                 UserService userService = new UserService(userRepository);
-                UserView userView = new UserView(userService);
+                TaskService taskService = new TaskService(taskRepository);
+                UserView userView = new UserView(userService , taskService);
                 userView.ShowUserMenu();
             }
-            catch (Exception ex) 
+            catch
             {
                 Console.WriteLine("Something went wrong...Press any key to exit");
                 Console.ReadKey();

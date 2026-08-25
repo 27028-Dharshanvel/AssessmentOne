@@ -6,27 +6,32 @@ using System.Threading.Tasks;
 
 namespace AssessmentOne.Models
 {
-    internal class Task
+    internal class ToDoTask
     {
         public Guid TaskId { get; set; }
 
-        public string TaskName { get; set; } = string.Empty;
+        public string TaskHead { get; set; } = string.Empty;
 
         public string TaskDescription { get; set; } = string.Empty;
 
+        public DateOnly TaskDate {  get; set; }
+
         public Enum TaskReccurence { get; set; }
+
+        public Guid UserId { get; set; }
 
         public bool isCompleted = false;
 
-        public Task Clone()
+        public ToDoTask Clone()
         {
-            return new Task
+            return new ToDoTask
             {
                 TaskId = TaskId,
-                TaskName = TaskName,
+                TaskHead = TaskHead,
                 TaskDescription = TaskDescription,
                 TaskReccurence = TaskReccurence,
-                isCompleted = isCompleted
+                isCompleted = isCompleted,
+                UserId = UserId
             };
         }
     }

@@ -26,11 +26,12 @@ namespace AssessmentOne.Services
             return true;
         }
 
-        public bool LogInUser(string username, string password)
+        public bool LogInUser(string username, string password, out Guid UserId)
         {
             List <User> users = userRepository.ViewUsers();
             if(userRepository.ViewUsers().Count == 0)
             {
+                UserId = default(Guid);
                 return false;
             }
             else
@@ -41,11 +42,14 @@ namespace AssessmentOne.Services
                     {
                         if (user.Password == password)
                         {
+                            UserId = user.UserId;
                             return true;
                         }
+                        UserId = default(Guid);
                         return false;
                     }
                 }
+                UserId = default(Guid);
                 return false;
             }
         }

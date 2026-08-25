@@ -15,6 +15,11 @@ namespace AssessmentOne.Repository
             users.Add(user);
         }
 
+        public void SaveUsers(List<User> users)
+        {
+            throw new NotImplementedException();
+        }
+
         public List<User> ViewUsers()
         {
             return users.Select(p => p.Clone()).ToList();
