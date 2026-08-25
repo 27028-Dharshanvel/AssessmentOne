@@ -20,6 +20,11 @@ namespace AssessmentOne.Repository
             tasks.Remove(task);
         }
 
+        public void SaveTasks(List<ToDoTask> tasks)
+        {
+            throw new NotImplementedException();
+        }
+
         public void UpdateTask(ToDoTask oldtask,ToDoTask newtask)
         {
             tasks.Remove(oldtask);

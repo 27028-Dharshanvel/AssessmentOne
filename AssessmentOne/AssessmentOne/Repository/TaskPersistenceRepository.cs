@@ -103,7 +103,6 @@ namespace AssessmentOne.Repository
                 throw new InvalidOperationException("Task not found.");
             }
 
-            // Preserve original ID
             newTask.TaskId = oldTask.TaskId;
 
             tasks[index] = newTask;

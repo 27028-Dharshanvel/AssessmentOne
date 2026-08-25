@@ -8,6 +8,10 @@ namespace AssessmentOne.Models
 {
     internal class ToDoTask
     {
+        public ToDoTask()
+        {
+            
+        }
         public Guid TaskId { get; set; }
 
         public string TaskHead { get; set; } = string.Empty;
@@ -16,7 +20,7 @@ namespace AssessmentOne.Models
 
         public DateOnly TaskDate {  get; set; }
 
-        public Enum TaskReccurence { get; set; }
+        public TaskRecurrenceOptions TaskReccurence { get; set; }
 
         public Guid UserId { get; set; }
 
