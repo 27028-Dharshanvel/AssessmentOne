@@ -11,7 +11,7 @@ namespace AssessmentOne
             try
             {
                 IUserRepository userRepository = new UserPersistenceRepository();
-                ITaskRepository taskRepository = new TaskRepository(); 
+                ITaskRepository taskRepository = new TaskPersistenceRepository(); 
                 UserService userService = new UserService(userRepository);
                 TaskService taskService = new TaskService(taskRepository);
                 UserView userView = new UserView(userService , taskService);

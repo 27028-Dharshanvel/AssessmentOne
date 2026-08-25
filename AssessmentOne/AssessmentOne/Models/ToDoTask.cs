@@ -20,7 +20,7 @@ namespace AssessmentOne.Models
 
         public Guid UserId { get; set; }
 
-        public bool isCompleted = false;
+        public bool IsCompleted = false;
 
         public ToDoTask Clone()
         {
@@ -30,7 +30,7 @@ namespace AssessmentOne.Models
                 TaskHead = TaskHead,
                 TaskDescription = TaskDescription,
                 TaskReccurence = TaskReccurence,
-                isCompleted = isCompleted,
+                IsCompleted = IsCompleted,
                 UserId = UserId
             };
         }
